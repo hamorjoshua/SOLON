@@ -1,0 +1,37 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#151a1c"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><title>SOLON · Micro-Cycle Steward</title><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./apple-touch-icon.png"></head>
+<body><main><header><span>Permutation 04 / 10</span><button id="rules">Rules</button></header><h1 id="name"></h1><h2 id="title"></h2><p id="goal"></p><section id="stats" aria-label="Run counters"></section><section id="board" aria-label="Board"></section><div id="summary"></div><section class="tray"><div class="row"><span class="label" id="phase"></span><button id="inspect" class="link">Inspect state</button></div><div id="fields"></div><div class="row"><span id="forecast" aria-live="polite"></span><button id="diff" class="link">Preview</button></div><footer><button id="reset">Restart</button><button id="commit">Commit</button></footer></section><small id="save"></small></main><aside id="game-update" hidden><button>Load update</button></aside><dialog id="modal"><div class="row"><h2 id="dialog-title"></h2><button id="close">Close</button></div><pre id="details"></pre></dialog><script type="text/plain" id="rule-text">Choose up to three pips of interventions. Each selection offers pins on higher-numbered regions, so choose the lowest region first. End cycle finishes the plan. S is the current stage and × marks a scar.
+
+Permutation 4 — The Micro-Cycle Steward (Code Name: SOLON)
+Exact Topology & Initial State
+Map: 7-Region Schematic: 1 Central Hub ( R0 ) + 6 Outer Ring Regions ( R1–R6 clockwise). Adjacency
+identical to P1's 7-Hex Cluster.
+Starting Threats: R1 = Stage 3 ; R3 = Stage 1 ; R5 = Stage 1 ; all others Stage 0. All Regions
+start scarred = false , quarantined = false .
+Global Counters: cycle = 1 (max 12); pips = 3 (drops to 2 permanently if R0 is Scarred); meterP
+= 0 ; scarredCount = 0 (Defeat at ≥ 4).
+Victory Tiers: Tier I (0–5): 0 Regions ≥ Stage 1; Tier II (6–11): 0 Regions ≥ Stage 2; Tier III (12–17): 0
+Regions == Stage 3; Tier IV (≥ 18): Immediate Victory.
+Deterministic Seed Queue (visible 2 cycles ahead): Cycles 1–4 seed 1 Region/cycle; Cycles 5–12 seed 2
+Regions/cycle.
+Complete Enumerated Standing Interventions (4 Actions)
+Intervention ID          Pip Cost         Legal Target                   Deterministic Effect
+INT-SUPPRESS             1 Pip            Any Region at Stage 1          Set Threat Stage to 0
+INT-DAMPEN               2 Pips           Any Region at Stage 3          Set Threat Stage to 1 (prevents
+Scar)
+
+Intervention ID        Pip Cost         Legal Target                   Deterministic Effect
+INT-QUARANTINE         1 Pip            Any Region (R0–R6)             Set quarantined = true
+(blocks Cascades)
+INT-PRESSURE           1 Pip (max       Any Intact Region              Add +2 to meterP immediately
+2x/cycle)
+Deterministic Resolution Algorithm (Per Cycle)
+1. Allocation: Pin Interventions up to pips (max 1 pin per Region). Press END CYCLE.
+2. Intervention Phase: Resolve all pins simultaneously. Check Dynamic Victory immediately.
+3. Conveyor & Cascade Phase (snapshot pre-Phase-3 Stages so no Region double-advances):
+Detonate (Stage 3): If Intact → scarred = true (+1 scarredCount ). If already Scarred & not
+Quarantined → pick 1 adjacent Intact, non-Quarantined Region (lowest Region ID tie-break) and Scar it
+(if none exist, Cascade dissipates). Reset detonating Region to Stage 2.
+Escalate (Stage 2 → 3) and Advance (Stage 1 → 2) using snapshot.
+Seed: Pop current Cycle's Seed Region(s): Stage 0 → 1; Stage 1/2 → +1 Stage; Stage 3 unchanged.
+4. Audit: Clear quarantined flags; pips = R0.scarred ? 2 : 3 . If scarredCount ≥ 4 → DEFEAT.
+Check Victory; if cycle == 12 → DEFEAT. Else cycle += 1 .</script><script type="module" src="./src/ui.js"></script><script type="module" src="./src/pwa.js"></script></body></html>
