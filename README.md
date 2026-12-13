@@ -1,4 +1,4 @@
-# SOLON
+# 04 · Region Ring
 Micro-Cycle Steward
 
 ## Run
